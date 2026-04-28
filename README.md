@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kingdom vs Grace Gospel Curriculum App
 
-## Getting Started
+This Next.js project helps users enter biblical questions in inquiry mode and receive the most relevant KJV verse sets under two lenses:
 
-First, run the development server:
+- Kingdom gospel
+- Grace gospel
+
+The app also provides a complete curriculum structure of essential ideas/messages so the content can be studied, expanded, and taught in a systematic way.
+
+## Current Status
+
+- Core app is implemented and running.
+- Inquiry mode is active.
+- Initial curriculum categories and KJV verse pairs are included.
+- Manual, tutorial, quickstarter, and marketing copy are included in this repository.
+
+## Core Features
+
+- **Inquiry mode**: users type a question and get category-matched results.
+- **Verse pairing**: each selected category presents KJV verses for both kingdom and grace perspectives.
+- **Complete curriculum section**: all categories and reference passages are visible in one place.
+- **Simple relevance engine**: keyword/category scoring in `lib/curriculum.ts`.
+
+## Project Structure
+
+- `app/page.tsx`: inquiry interface and curriculum display.
+- `lib/curriculum.ts`: curriculum model, keyword map, and inquiry ranking function.
+- `docs/manual.md`: user and admin manual.
+- `docs/tutorial.md`: guided learning tutorial.
+- `docs/quickstarter.md`: fast start checklist.
+- `marketing/ads.md`: channel-specific ad/promotional copy.
+- `tasks/todo.md`: planning and implementation record.
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Start with `docs/quickstarter.md` for a fast setup.
+- Use `docs/tutorial.md` for a guided walkthrough.
+- Use `docs/manual.md` for detailed operations and extension notes.
 
-## Learn More
+## Extend Content
 
-To learn more about Next.js, take a look at the following resources:
+- Add or edit categories in `lib/curriculum.ts`.
+- Add KJV verses per category under both `kingdom` and `grace`.
+- Expand `categoryKeywords` to improve inquiry matching.
+- Add structured source ingestion in a future API route if needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Disclaimer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project includes seed curriculum content. Final doctrinal validation and completeness review should be performed by qualified ministry leaders before formal publication.
