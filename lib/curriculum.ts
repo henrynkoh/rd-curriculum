@@ -125,6 +125,32 @@ export const curriculum: CurriculumCategory[] = [
     ],
   },
   {
+    id: "holy-spirit-and-power",
+    title: "Holy Ghost and Spiritual Power",
+    essentialIdea:
+      "Distinguishes Holy Ghost language, promise, filling, and ministry power in kingdom and grace framing.",
+    kingdom: [
+      {
+        reference: "Luke 24:49",
+        text: "Tarry ye in the city of Jerusalem, until ye be endued with power from on high.",
+      },
+      {
+        reference: "Acts 1:8",
+        text: "Ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me.",
+      },
+    ],
+    grace: [
+      {
+        reference: "1 Corinthians 12:13",
+        text: "For by one Spirit are we all baptized into one body.",
+      },
+      {
+        reference: "Ephesians 1:13",
+        text: "After that ye believed, ye were sealed with that holy Spirit of promise.",
+      },
+    ],
+  },
+  {
     id: "mission-and-proclamation",
     title: "Mission and Proclamation",
     essentialIdea:
@@ -153,34 +179,62 @@ export const curriculum: CurriculumCategory[] = [
 ];
 
 const categoryKeywords: Record<string, string[]> = {
-  "gospel-foundation": ["gospel", "good news", "foundation", "message"],
+  "gospel-foundation": ["gospel", "gosepl", "good news", "foundation", "message"],
   "repentance-and-faith": ["repent", "repentance", "faith", "believe", "salvation"],
   "identity-and-position": ["identity", "position", "justified", "new creature", "in christ"],
   "life-practice": ["daily", "life", "fruit", "righteousness", "obedience", "walk"],
+  "holy-spirit-and-power": [
+    "holy ghost",
+    "holy spirit",
+    "spirit",
+    "power",
+    "anoint",
+    "filled",
+    "gifts",
+    "comforter",
+  ],
   "mission-and-proclamation": ["mission", "preach", "witness", "nations", "proclaim"],
 };
 
 function normalize(input: string) {
-  return input.toLowerCase();
+  return input.toLowerCase().replace(/[^\w\s]/g, " ");
+}
+
+function tokenize(input: string) {
+  return normalize(input)
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function fuzzyIncludesToken(tokens: string[], keyword: string) {
+  if (keyword.includes(" ")) {
+    return false;
+  }
+  return tokens.some((token) => token.startsWith(keyword.slice(0, Math.min(4, keyword.length))));
 }
 
 export function runInquiry(inquiry: string): InquiryResult[] {
   const text = normalize(inquiry);
+  const tokens = tokenize(inquiry);
 
   const results = curriculum
     .map((category) => {
       const keywords = categoryKeywords[category.id] ?? [];
-      const keywordHits = keywords.filter((word) => text.includes(word)).length;
+      const keywordHits = keywords.filter((word) => {
+        const normalizedWord = normalize(word);
+        return text.includes(normalizedWord) || fuzzyIncludesToken(tokens, normalizedWord);
+      }).length;
       const titleHit = text.includes(category.title.toLowerCase()) ? 2 : 0;
-      const essentialHit = text.includes(category.essentialIdea.split(" ")[0].toLowerCase()) ? 1 : 0;
-      const score = keywordHits + titleHit + essentialHit;
+      const essentialWords = tokenize(category.essentialIdea).slice(0, 8);
+      const essentialHit = essentialWords.filter((word) => tokens.includes(word)).length > 1 ? 1 : 0;
+      const score = keywordHits * 2 + titleHit + essentialHit;
 
       return {
         category,
         score,
         explanation:
           score > 0
-            ? `Matched by ${keywordHits} keyword(s) and category context.`
+            ? `Matched by ${keywordHits} keyword(s) with contextual ranking.`
             : "Included as supporting curriculum context.",
       };
     })
@@ -191,5 +245,5 @@ export function runInquiry(inquiry: string): InquiryResult[] {
     return results.slice(0, 3);
   }
 
-  return results.filter((entry) => entry.score >= Math.max(1, topScore - 1)).slice(0, 4);
+  return results.filter((entry) => entry.score >= Math.max(2, topScore - 2)).slice(0, 4);
 }

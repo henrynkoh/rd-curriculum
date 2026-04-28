@@ -26,6 +26,7 @@ export default function Home() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmittedInquiry(inquiry);
+    window.location.hash = "results";
   }
 
   return (
@@ -114,6 +115,9 @@ export default function Home() {
               <div className="stack">
                 <p className="note">
                   Results for &quot;{submittedInquiry}&quot;
+                </p>
+                <p className="note">
+                  Found {inquiryResults.length} ranked category result(s) for this inquiry.
                 </p>
                 {inquiryResults.map((result) => (
                   <article key={result.category.id} className="result">
